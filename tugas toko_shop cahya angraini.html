@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Web SukaShop - Toko Online Shopee</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            border: 1px solid #333;
+            padding: 20px;
+        }
+
+        .logo {
+            float: left;
+            margin: 0;
+            text-align: center; 
+        }
+        
+        .logo img {
+            height: 120px; 
+            margin-bottom: 5px; 
+            display: block; 
+            margin-left: auto; 
+            margin-right: auto;
+        }
+        
+        .logo span {
+            font-size: 30px; 
+            font-weight: bold;
+            display: block;
+        }
+
+        .menu {
+            float: right;
+            list-style: none;
+            margin: 0;
+            padding: 0; 
+            margin-top: 50px; 
+        }
+
+        .menu li {
+            display: inline-block;
+            margin-left: 20px;
+        }
+        
+        .menu a {
+            text-decoration: none; 
+            color: blue; 
+        }
+
+        .menu a:hover {
+            color: darkblue; 
+            text-decoration: underline;
+        }
+        
+        .header::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .banner {
+            background-color: #ddd;
+            height: 150px;
+            margin: 20px 0;
+            border: 2px solid #aaa;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .main-wrapper::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .sidebar {
+            width: 20%;
+            float: left;
+            border: 1px solid #666;
+            padding: 10px;
+            box-sizing: border-box;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar a {
+            text-decoration: none; 
+            color: blue; 
+        }
+        
+        .content {
+            width: 75%;
+            float: right;
+            margin-left: 5%; 
+        }
+
+        /* --- CSS BADGE & HARGA --- */
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .badge.best { background: #27ae60; }
+
+        .category-section {
+            clear: both;
+            padding-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-section h3 {
+            border-bottom: 2px solid #ee4d2d;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-list::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .content .product-link {
+            display: block;
+            float: left; 
+            width: 23.5%; 
+            margin-right: 2%; 
+            text-decoration: none; 
+            color: inherit; 
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .content .product-link:nth-child(4n) { margin-right: 0; }
+
+        .content .product {
+            border: 1px solid #333;
+            padding: 10px; 
+            box-sizing: border-box;
+            text-align: center; 
+            background-color: #fff;
+            min-height: 420px;
+        }
+
+        .content .product:hover {
+            border-color: #ee4d2d; 
+            box-shadow: 0 0 5px rgba(238, 77, 45, 0.5);
+        }
+        
+        .content .product p { font-weight: bold; margin-bottom: 10px; color: #333; }
+        
+        .content .product img {
+            width: 100%; 
+            max-width: 130px; 
+            height: auto;
+            margin-bottom: 10px;
+            display: block;
+            margin: 15px auto 10px auto;
+        }
+
+        .deskripsi-produk {
+            font-size: 13px; 
+            text-align: left;
+            font-weight: normal;
+            color: black;
+            line-height: 1.4;
+        }
+
+        .link-url-maba {
+            display: block;
+            font-size: 11px;
+            color: #ee4d2d; 
+            text-decoration: underline;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        /* --- KONTAK & RESPONSIVE --- */
+        #kontak-section {
+            display: none; 
+            clear: both;
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #999;
+            background-color: #fff;
+        }
+        #kontak-section:target { display: block; animation: slideDown 0.4s ease-out; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-info, .contact-form { width: 48%; float: left; box-sizing: border-box; }
+        .contact-info { margin-right: 4%; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; }
+        .btn-kirim { width: 100%; padding: 10px; background: #333; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+        .footer { clear: both; margin-top: 20px; padding: 15px; background-color: #eee; text-align: center; border: 1px solid #999; }
+    </style>
+</head>
+<body id="home">
+
+    <div class="header">
+        <h1 class="logo">
+            <img src="c:\Users\dell\Pictures\logo.jpg" alt="SukaShop">
+            <span>SukaShop</span>
+        </h1>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li> 
+            <li><a href="#kategori-elektronik">Produk</a></li>
+            <li><a href="#kontak-section">Kontak</a></li>
+        </ul>
+    </div>
+
+    <div class="banner">
+        <h2>Selamat Datang di SukaShop!</h2>
+        <p>Beli Gadget & Fashion Favoritmu via Shopee</p>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="sidebar">
+            <h3>Kategori</h3>
+            <ul>
+                <li><a href="#kategori-elektronik">Elektronik</a></li>
+                <li><a href="#kategori-fashion">Fashion</a></li>
+                <li><a href="#kategori-aksesoris">Aksesoris</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            
+            <div id="kategori-elektronik" class="category-section">
+                <h3>Elektronik</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>iPhone 17</p>
+                            <img src="iphone oren.jpg" alt="iPhone">
+                            <p class="old-price">Rp 24.706.000</p>
+                            <p class="price">Rp 23.706.000</p>
+                            <div class="deskripsi-produk"> <b>deskripsi :</b><br>Speaker ini menghasilkan suara jernih dan bass mantap, cocok untuk mendengarkan musik, menonton, atau acara santai.</div>
+                            <a href="https://id.shp.ee/Q7rD5oB" target="_blank" class="link-url-maba">https://s.shopee.co.id/Lgk5xzylC</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge best">BEST SELLER</span>
+                        <div class="product">
+                            <p>leptop</p>
+                            <img src="leptop.jpg" alt="leptop">
+                            <p class="price">6.013.180</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>leptop ini, dokumen, video, dan aplikasi produktivitas. Varian ini punya beberapa pilihan konfigurasi prosesor dan memori sesuai kebutuhan performa.
++1 </div>
+                            <a href="https://id.shp.ee/sD5D1zm" target="_blank" class="link-url-maba">https://s.shopee.co.id/BNJttiFUU</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kategori-fashion" class="category-section">
+                <h3>Fashion</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>hijab</p>
+                            <img src="hijab.jpeg" alt="hijab">
+                            <p class="old-price">Rp 20.000</p>
+                            <p class="price">Rp 6.399</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br> Bella Square adalah hijab segi empat polos yang populer di kalangan wanita muslim sebagai pilihan hijab sehari-hari..</div>
+                            <a href="https://id.shp.ee/Bmrh1Dj" target="_blank" class="link-url-maba">https://s.shopee.co.id/20oy5fe5wn</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <div class="product">
+                            <p>Sepatu pria sneakers</p>
+                            <img src="sepatu.jpg" alt="Sepatu">
+                            <p class="price">Rp 43.699</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Sepatu sneaker cowok adalah jenis alas kaki kasual yang dirancang untuk memberikan kenyamanan, fleksibilitas, dan gaya..</div>
+                            <a href="https://id.shp.ee/hrgcHRw" target="_blank" class="link-url-maba">https://s.shopee.co.id/10wQtvxYfy</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge best">TERLARIS</span>
+                        <div class="product">
+                            <p>tas selempang cewek</p>
+                            <img src="tas 2.jpg" alt="tas">
+                            <p class="price">Rp 63.200</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Tas selempang cewek ini memiliki desain stylish dan praktis, cocok untuk penggunaan sehari-hari.</div>
+                            <a href="https://id.shp.ee/CgD4a8c" target="_blank" class="link-url-maba">https://s.shopee.co.id/1qVXthvxQ0</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <div class="product">
+                            <p>baju wanita</p>
+                            <img src="baju prempuan.jpg" alt="baju-wanita">
+                            <p class="price">Rp 64.000</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Baju perempuan ini memiliki desain modis dan nyaman dipakai, cocok untuk aktivitas sehari-hari maupun acara santai.</div>
+                            <a href="https://id.shp.ee/FuWYCzY" target="_blank" class="link-url-maba">https://s.shopee.co.id/70De3IEYNX</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kategori-aksesoris" class="category-section">
+                <h3>Aksesoris</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <div class="product">
+                            <p>henset</p>
+                            <img src="henset.jpg" alt="henset">
+                            <p class="price">Rp 55.800</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Nikmati kualitas suara jernih dengan fitur peredam bising (Noise Cancelling) terbaik di kelasnya. Desain ergonomis yang melingkupi telinga dengan sempurna, sangat pas untuk mendengarkan musik atau meeting online tanpa gangguan.</div>
+                            <a href="https://id.shp.ee/NZdAhSu" target="_blank" class="link-url-maba">https://s.shopee.co.id/5VOqGtBrHA</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>spiker</p>
+                            <img src="spiker.jpg" alt="spiker">
+                            <p class="old-price">Rp 100.000</p>
+                            <p class="price">Rp 45.999</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Cas HP super cepat dengan teknologi PowerIQ dari Anker. Kapasitas besar 20.000mAh yang bisa mengisi daya smartphone hingga 4-5 kali lipat. Desain kokoh dan dilengkapi sistem keamanan ganda untuk baterai Anda.</div>
+                            <a href="https://id.shp.ee/pT95tGM" target="_blank" class="link-url-maba">https://s.shopee.co.id/40a2UR9tTB</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="kontak-section">
+            <div class="contact-info">
+                <h3>Informasi Kontak</h3>
+                <p><strong>Alamat:</strong><br>Jl. Informatika No. 10,<br>Yogyakarta</p>
+                <p><strong>Email:</strong><br>info@sukashop.com</p>
+                <p><small>Klik <b>Home</b> untuk menutup bagian ini.</small></p>
+            </div>
+            <div class="contact-form">
+                <h3>Kirim Pesan</h3>
+                <form action="#">
+                    <label>Nama</label>
+                    <input type="text" placeholder="Nama Anda">
+                    <label>Email</label>
+                    <input type="email" placeholder="Email Anda">
+                    <label>Pesan</label>
+                    <textarea rows="3" placeholder="Pesan..."></textarea>
+                    <button type="button" class="btn-kirim">KIRIM PESAN</button>
+                </form>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div> 
+    
+    <div class="footer">
+        <p>&copy; 2025 SukaShop - Belanja Shopee Jadi Mudah</p>
+    </div>
+
+</body>
+</html>
